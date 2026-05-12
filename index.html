@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceremony Gifts - Celebrate with Gratitude</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style type="text/tailwindcss">
+        @theme {
+            --color-primary: #8B7355;
+            --color-secondary: #D4A574;
+            --color-accent: #E8D4C4;
+            --color-bg: #FDF8F3;
+            --color-text: #4A403A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(139, 115, 85, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 8s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+            50% { transform: translate(-50%, -50%) rotate(180deg); }
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Stats Section */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--color-primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--color-text);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-secondary);
+            box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 115, 85, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: var(--color-text);
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-danger {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #ff5252;
+        }
+
+        .form-actions {
+            margin-top: 25px;
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Search and Filter */
+        .filter-section {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--color-secondary);
+            box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+
+        /* Gift Cards */
+        .gifts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .gift-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gift-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-secondary), var(--color-primary));
+        }
+
+        .gift-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .gift-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .gift-giver {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .gift-amount {
+            background: linear-gradient(135deg, var(--color-accent), #f0e6dc);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: var(--color-primary);
+            font-size: 1.1rem;
+        }
+
+        .gift-item {
+            font-size: 1rem;
+            color: var(--color-text);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .gift-date {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .gift-notes {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .gift-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        .thank-you-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .thank-you-pending {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .thank-you-sent {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .empty-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--color-accent), #f0e6dc);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--color-primary);
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #888;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #888;
+            transition: color 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: var(--color-primary);
+        }
+
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: toastSlide 0.3s ease;
+            min-width: 300px;
+        }
+
+        @keyframes toastSlide {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .toast.success {
+            border-left: 4px solid #4caf50;
+        }
+
+        .toast.error {
+            border-left: 4px solid #f44336;
+        }
+
+        .toast.info {
+            border-left: 4px solid #2196f3;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gifts-container {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-section {
+                flex-direction: column;
+            }
+
+            .search-box {
+                min-width: 100%;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .header {
+                background: white;
+                color: black;
+            }
+
+            .header h1 {
+                color: black;
+            }
+
+            .form-section,
+            .gift-actions,
+            .filter-section {
+                display: none;
+            }
+
+            .gift-card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎁 Ceremony Gifts</h1>
+            <p>Track and manage gifts received for your special celebration</p>
+        </header>
+
+        <!-- Statistics -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i data-lucide="gift"></i>
+                </div>
+                <div class="stat-value" id="totalGifts">0</div>
+                <div class="stat-label">Total Gifts</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i data-lucide="dollar-sign"></i>
+                </div>
+                <div class="stat-value" id="totalValue">$0</div>
+                <div class="stat-label">Total Value</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i data-lucide="users"></i>
+                </div>
+                <div class="stat-value" id="totalGivers">0</div>
+                <div class="stat-label">Unique Givers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i data-lucide="check-circle"></i>
+                </div>
+                <div class="stat-value" id="thankYouSent">0</div>
+                <div class="stat-label">Thank You Sent</div>
+            </div>
+        </div>
+
+        <!-- Add Gift Form -->
+        <section class="form-section">
+            <h2 class="form-title">
+                <i data-lucide="plus-circle"></i>
+                Add New Gift
+            </h2>
+            <form id="giftForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="giverName">Giver Name *</label>
+                        <input type="text" id="giverName" required placeholder="Enter giver's name">
+                    </div>
+                    <div class="form-group">
+                        <label for="giftItem">Gift Item *</label>
+                        <input type="text" id="giftItem" required placeholder="What was gifted?">
+                    </div>
+                    <div class="form-group">
+                        <label for="giftValue">Value ($)</label>
+                        <input type="number" id="giftValue" min="0" step="0.01" placeholder="Enter value">
+                    </div>
+                    <div class="form-group">
+                        <label for="giftDate">Date Received *</label>
+                        <input type="date" id="giftDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="thankYouStatus">Thank You Status</label>
+                        <select id="thankYouStatus">
+                            <option value="pending">Pending</option>
+                            <option value="sent">Sent</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label for="giftNotes">Notes</label>
+                        <textarea id="giftNotes" placeholder="Add any additional notes..."></textarea>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i data-lucide="plus"></i>
+                        Add Gift
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                        <i data-lucide="rotate-ccw"></i>
+                        Reset
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="search-box">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search by giver name or gift item...">
+            </div>
+            <select id="filterStatus" class="btn btn-secondary" style="padding: 12px 15px;">
+                <option value="all">All Status</option>
+                <option value="pending">Thank You Pending</option>
+                <option value="sent">Thank You Sent</option>
+            </select>
+            <button class="btn btn-secondary" onclick="exportData()">
+                <i data-lucide="download"></i>
+                Export
+            </button>
+            <button class="btn btn-secondary" onclick="window.print()">
+                <i data-lucide="printer"></i>
+                Print
+            </button>
+        </div>
+
+        <!-- Gifts List -->
+        <div id="giftsList">
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i data-lucide="gift" style="width: 40px; height: 40px;"></i>
+                </div>
+                <h3>No Gifts Yet</h3>
+                <p>Start adding gifts to track your ceremony presents and show your gratitude.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Gift</h3>
+                <button class="close-btn" onclick="closeModal()">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="editForm">
+                <input type="hidden" id="editId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editGiverName">Giver Name *</label>
+                        <input type="text" id="editGiverName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editGiftItem">Gift Item *</label>
+                        <input type="text" id="editGiftItem" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editGiftValue">Value ($)</label>
+                        <input type="number" id="editGiftValue" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="editGiftDate">Date Received *</label>
+                        <input type="date" id="editGiftDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editThankYouStatus">Thank You Status</label>
+                        <select id="editThankYouStatus">
+                            <option value="pending">Pending</option>
+                            <option value="sent">Sent</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label for="editGiftNotes">Notes</label>
+                        <textarea id="editGiftNotes"></textarea>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i data-lucide="save"></i>
+                        Save Changes
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Data storage
+        let gifts = JSON.parse(localStorage.getItem('ceremonyGifts')) || [];
+
+        // Set default date to today
+        document.getElementById('giftDate').valueAsDate = new Date();
+
+        // Form submission
+        document.getElementById('giftForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            addGift();
+        });
+
+        // Edit form submission
+        document.getElementById('editForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            updateGift();
+        });
+
+        // Search and filter
+        document.getElementById('searchInput').addEventListener('input', renderGifts);
+        document.getElementById('filterStatus').addEventListener('change', renderGifts);
+
+        // Add new gift
+        function addGift() {
+            const gift = {
+                id: Date.now(),
+                giverName: document.getElementById('giverName').value.trim(),
+                giftItem: document.getElementById('giftItem').value.trim(),
+                value: parseFloat(document.getElementById('giftValue').value) || 0,
+                date: document.getElementById('giftDate').value,
+                thankYouStatus: document.getElementById('thankYouStatus').value,
+                notes: document.getElementById('giftNotes').value.trim(),
+                createdAt: new Date().toISOString()
+            };
+
+            gifts.push(gift);
+            saveGifts();
+            renderGifts();
+            resetForm();
+            showToast('Gift added successfully!', 'success');
+        }
+
+        // Update gift
+        function updateGift() {
+            const id = parseInt(document.getElementById('editId').value);
+            const index = gifts.findIndex(g => g.id === id);
+
+            if (index !== -1) {
+                gifts[index] = {
+                    ...gifts[index],
+                    giverName: document.getElementById('editGiverName').value.trim(),
+                    giftItem: document.getElementById('editGiftItem').value.trim(),
+                    value: parseFloat(document.getElementById('editGiftValue').value) || 0,
+                    date: document.getElementById('editGiftDate').value,
+                    thankYouStatus: document.getElementById('editThankYouStatus').value,
+                    notes: document.getElementById('editGiftNotes').value.trim()
+                };
+
+                saveGifts();
+                renderGifts();
+                closeModal();
+                showToast('Gift updated successfully!', 'success');
+            }
+        }
+
+        // Delete gift
+        function deleteGift(id) {
+            if (confirm('Are you sure you want to delete this gift?')) {
+                gifts = gifts.filter(g => g.id !== id);
+                saveGifts();
+                renderGifts();
+                showToast('Gift deleted successfully!', 'success');
+            }
+        }
+
+        // Edit gift
+        function editGift(id) {
+            const gift = gifts.find(g => g.id === id);
+            if (gift) {
+                document.getElementById('editId').value = gift.id;
+                document.getElementById('editGiverName').value = gift.giverName;
+                document.getElementById('editGiftItem').value = gift.giftItem;
+                document.getElementById('editGiftValue').value = gift.value;
+                document.getElementById('editGiftDate').value = gift.date;
+                document.getElementById('editThankYouStatus').value = gift.thankYouStatus;
+                document.getElementById('editGiftNotes').value = gift.notes;
+
+                document.getElementById('editModal').classList.add('active');
+            }
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('editModal').classList.remove('active');
+        }
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('giftForm').reset();
+            document.getElementById('giftDate').valueAsDate = new Date();
+        }
+
+        // Save to localStorage
+        function saveGifts() {
+            localStorage.setItem('ceremonyGifts', JSON.stringify(gifts));
+            updateStats();
+        }
+
+        // Update statistics
+        function updateStats() {
+            const totalGifts = gifts.length;
+            const totalValue = gifts.reduce((sum, g) => sum + g.value, 0);
+            const totalGivers = new Set(gifts.map(g => g.giverName.toLowerCase())).size;
+            const thankYouSent = gifts.filter(g => g.thankYouStatus === 'sent').length;
+
+            document.getElementById('totalGifts').textContent = totalGifts;
+            document.getElementById('totalValue').textContent = '$' + totalValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('totalGivers').textContent = totalGivers;
+            document.getElementById('thankYouSent').textContent = thankYouSent;
+        }
+
+        // Render gifts
+        function renderGifts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filterStatus = document.getElementById('filterStatus').value;
+
+            let filteredGifts = gifts.filter(gift => {
+                const matchesSearch = gift.giverName.toLowerCase().includes(searchTerm) ||
+                                    gift.giftItem.toLowerCase().includes(searchTerm);
+                const matchesStatus = filterStatus === 'all' || gift.thankYouStatus === filterStatus;
+                return matchesSearch && matchesStatus;
+            });
+
+            // Sort by date (newest first)
+            filteredGifts.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            const container = document.getElementById('giftsList');
+
+            if (filteredGifts.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i data-lucide="gift" style="width: 40px; height: 40px;"></i>
+                        </div>
+                        <h3>${gifts.length === 0 ? 'No Gifts Yet' : 'No Matching Gifts'}</h3>
+                        <p>${gifts.length === 0 ? 'Start adding gifts to track your ceremony presents and show your gratitude.' : 'Try adjusting your search or filter criteria.'}</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = '<div class="gifts-container">' + filteredGifts.map(gift => `
+                    <div class="gift-card">
+                        <div class="gift-header">
+                            <div class="gift-giver">${escapeHtml(gift.giverName)}</div>
+                            <div class="gift-amount">$${gift.value.toFixed(2)}</div>
+                        </div>
+                        <div class="gift-item">
+                            <i data-lucide="package" style="width: 16px; height: 16px;"></i>
+                            ${escapeHtml(gift.giftItem)}
+                        </div>
+                        <div class="gift-date">
+                            <i data-lucide="calendar" style="width: 14px; height: 14px;"></i>
+                            ${formatDate(gift.date)}
+                        </div>
+                        ${gift.notes ? `<div class="gift-notes">${escapeHtml(gift.notes)}</div>` : ''}
+                        <span class="thank-you-status ${gift.thankYouStatus === 'sent' ? 'thank-you-sent' : 'thank-you-pending'}">
+                            <i data-lucide="${gift.thankYouStatus === 'sent' ? 'check' : 'clock'}" style="width: 14px; height: 14px;"></i>
+                            Thank You ${gift.thankYouStatus === 'sent' ? 'Sent' : 'Pending'}
+                        </span>
+                        <div class="gift-actions">
+                            <button class="btn btn-primary btn-small" onclick="editGift(${gift.id})">
+                                <i data-lucide="edit-2" style="width: 14px; height: 14px;"></i>
+                                Edit
+                            </button>
+                            <button class="btn btn-danger btn-small" onclick="deleteGift(${gift.id})">
+                                <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                `).join('') + '</div>';
+            }
+
+            // Re-initialize Lucide icons
+            lucide.createIcons();
+        }
+
+        // Export data
+        function exportData() {
+            const dataStr = JSON.stringify(gifts, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ceremony-gifts-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Data exported successfully!', 'success');
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icon = type === 'success' ? 'check-circle' : type === 'error' ? 'x-circle' : 'info';
+            
+            toast.innerHTML = `
+                <i data-lucide="${icon}" style="width: 20px; height: 20px; color: ${type === 'success' ? '#4caf50' : type === 'error' ? '#f44336' : '#2196f3'};"></i>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Helper functions
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+
+        // Close modal on outside click
+        document.getElementById('editModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Initialize
+        updateStats();
+        renderGifts();
+    </script>
+</body>
+</html>
